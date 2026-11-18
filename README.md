@@ -2,6 +2,8 @@
 
 Vercel serverless backend that analyzes GitHub repositories using AI (Groq SDK + Llama 3.3 70B). Provides structured repo insights — metadata, languages, file trees, AI-generated summaries — and a conversational chat interface for exploring codebases.
 
+[API endpoints](#api-endpoints) · [Local development](#local-development) · [Deploy](#deploy)
+
 ## Features
 
 - **Repo Analysis** — Fetches metadata, languages, file tree, and README; detects frameworks; generates AI summaries via Groq
