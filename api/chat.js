@@ -1,3 +1,4 @@
+import { compactTree, recentMessages } from "../lib/context.js";
 import { streamChat } from "../lib/ai.js";
 import { chatSystemPrompt } from "../lib/prompts.js";
 
@@ -29,12 +30,12 @@ export default async function handler(req, res) {
     }
 
     // Convert summary to string if it's an object
-    const summaryStr = typeof summary === "object" ? JSON.stringify(summary, null, 2) : (summary || "No summary available");
+    const summaryStr = typeof summary === "object" ? JSON.stringify(summary) : (summary || "No summary available");
 
     const systemPrompt = chatSystemPrompt(
       repoName || "Unknown",
-      treeStr || "",
-      summaryStr
+      compactTree(treeStr),
+      summaryStr.slice(0, 1800)
     );
 
     // Set headers for SSE
@@ -43,7 +44,7 @@ export default async function handler(req, res) {
     res.setHeader("Connection", "keep-alive");
 
     try {
-      for await (const chunk of streamChat(systemPrompt, messages)) {
+      for await (const chunk of streamChat(systemPrompt, recentMessages(messages))) {
         res.write(`data: ${JSON.stringify({ content: chunk, done: false })}\n\n`);
       }
       res.write(`data: ${JSON.stringify({ content: "", done: true })}\n\n`);
