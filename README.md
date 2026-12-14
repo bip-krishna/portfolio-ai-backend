@@ -1,6 +1,6 @@
 # Portfolio AI Backend
 
-Vercel serverless backend that analyzes GitHub repositories using AI (Groq SDK + Llama 3.3 70B). Provides structured repo insights — metadata, languages, file trees, AI-generated summaries — and a conversational chat interface for exploring codebases.
+Vercel serverless backend that analyzes GitHub repositories using AI (Groq SDK + GPT-OSS 120B). Provides structured repo insights — metadata, languages, file trees, AI-generated summaries — and a conversational chat interface for exploring codebases.
 
 [API endpoints](#api-endpoints) · [Local development](#local-development) · [Deploy](#deploy)
 
@@ -30,7 +30,7 @@ Returns an SSE stream of AI responses.
 
 - **Runtime:** Node.js (ESM)
 - **Framework:** Vercel Serverless Functions
-- **AI:** Groq SDK (llama-3.3-70b-versatile)
+- **AI:** Groq SDK (openai/gpt-oss-120b)
 - **Data Source:** GitHub REST API v3
 
 ## Setup
@@ -46,6 +46,7 @@ Set environment variables:
 | Variable | Description |
 |---|---|
 | `GROQ_API_KEY` | Required. Get one at https://console.groq.com |
+| `GROQ_MODEL` | Optional model ID for both summaries and chat. Defaults to `openai/gpt-oss-120b`. |
 | `GITHUB_TOKEN` | Optional. Increases API rate limits |
 
 ### Local development
